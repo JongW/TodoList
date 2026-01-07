@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: todolist-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "securepassword1234!!!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    networks:
+      - todolist-net
+
+  backend:
+    build:
+      context: .
+      dockerfile: TodoListBe/Dockerfile
+    container_name: todolist-api
+    depends_on:
+      - db
+    environment:
+      ConnectionStrings__Default:
+        "Server=db;Database=TodoListDb;User Id=sa;Password=securepassword1234!!!;TrustServerCertificate=True"
+    ports:
+      - "5000:8080"
+    networks:
+      - todolist-net
+
+  frontend:
+    build:
+      context: ./TodoListFE
+    container_name: todolist-fe
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - todolist-net
+
+volumes:
+  sql_data:
+
+networks:
+  todolist-net:

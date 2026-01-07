@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: todolist-sql-dev
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "securepassword1234!!!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - todolist_sql_data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P $$SA_PASSWORD -Q 'SELECT 1' -C || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  todolist_sql_data:

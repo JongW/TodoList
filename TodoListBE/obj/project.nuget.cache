@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "BWfySlX31Ik=",
+  "success": true,
+  "projectFilePath": "D:\\Documents\\Jong\\Personal\\Programming projects\\TodoList\\TodoListBE\\TodoListBE.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\jwto1\\.nuget\\packages\\microsoft.visualstudio.azure.containers.tools.targets\\1.22.1\\microsoft.visualstudio.azure.containers.tools.targets.1.22.1.nupkg.sha512"
+  ],
+  "logs": []
+}
